@@ -287,15 +287,15 @@
             color: #ffeb99;
             white-space: nowrap;
             text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
-            display: none; /* TEMPORARY: Hidden for organizer */
+            display: none; /* TEMPORARY: Hidden */
         }
 
         .item-dots {
-            display: none; /* TEMPORARY: Hidden for organizer */
             flex: 1;
             border-bottom: 2px dotted rgba(255,255,255,0.2);
             margin: 0 6px 5px 6px;
             min-width: 15px;
+            display: none; /* TEMPORARY: Hidden */
         }
 
         .item-description {
@@ -524,6 +524,147 @@
         }
 
         svg { position: absolute; width: 0; height: 0; }
+
+        /* Hide Pages 1 and 2 */
+        .page:nth-child(2),
+        .page:nth-child(3) {
+            display: none;
+        }
+
+        /* ==================== OPTION D STYLES - 3-Column Grid Cards ==================== */
+        .option-d-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 20px;
+        }
+
+        .option-d-card {
+            background: rgba(255,255,255,0.04);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid rgba(255,255,255,0.12);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .option-d-card:hover {
+            border-color: rgba(255,235,150,0.4);
+        }
+
+        .option-d-card-image {
+            width: 100%;
+            height: 90px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .option-d-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.85) sepia(0.15);
+        }
+
+        .option-d-card-category {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            background: rgba(30,51,32,0.9);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-family: 'Amatic SC', cursive;
+            font-size: 0.7rem;
+            color: #ffeb99;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .option-d-card-content {
+            padding: 10px 12px;
+        }
+
+        .option-d-card-name {
+            font-family: 'Caveat', cursive;
+            font-weight: 600;
+            font-size: 1.15rem;
+            color: #fff;
+            margin-bottom: 3px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            line-height: 1.2;
+        }
+
+        .option-d-card-desc {
+            font-family: 'Caveat', cursive;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+            line-height: 1.2;
+        }
+
+        .option-d-card-price {
+            font-family: 'Caveat', cursive;
+            font-size: 1.05rem;
+            color: #ffeb99;
+            margin-top: 5px;
+            display: none; /* TEMPORARY: Hidden */
+        }
+
+        /* Section divider for Option D */
+        .option-d-section-header {
+            text-align: left;
+            margin: 20px 0 10px 0;
+            padding-top: 15px;
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .option-d-section-header::before {
+            content: '✦ ✦ ✦';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #1e3320 0%, #162618 50%, #1a2a1c 100%);
+            padding: 0 12px;
+            font-size: 0.6rem;
+            color: rgba(255,235,150,0.4);
+            letter-spacing: 6px;
+        }
+
+        .option-d-section-header:first-of-type {
+            border-top: none;
+            padding-top: 0;
+            margin-top: 10px;
+        }
+
+        .option-d-section-header:first-of-type::before {
+            display: none;
+        }
+
+        .option-d-section-title {
+            font-family: 'Amatic SC', cursive;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffeb99;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: inline-block;
+            padding: 3px 12px;
+            border: 1px dashed rgba(255,235,150,0.4);
+            border-radius: 12px;
+            background: rgba(255,235,150,0.05);
+        }
+
+        .option-d-section-icon {
+            margin-right: 6px;
+        }
+
+        /* Page style indicator */
+        .page-style-indicator {
+            display: none;
+        }
     </style>
 </head>
 <body>
@@ -833,5 +974,371 @@
         </footer>
 
             </div>
+
+    <!-- ==================== PAGE 3 - OPTION D (3-Column Grid Cards) ==================== -->
+    <div class="page">
+        <!-- Style Indicator -->
+        <div class="page-style-indicator">Style D</div>
+
+        <!-- Veg Badge -->
+        <div class="veg-badge">
+            <div class="veg-badge-outer">
+                <div class="veg-badge-inner">
+                    <span class="veg-badge-leaf">🌿</span>
+                    <span class="veg-badge-100">100%</span>
+                    <span class="veg-badge-text">VEG</span>
+                </div>
+                <span class="veg-badge-ribbon">PURE</span>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="chalk-decoration">✦ ✦ ✦</div>
+            <h1 class="restaurant-name">The Bowl Project</h1>
+            <p class="tagline">A Luxury Delight in Every Bite</p>
+            <p class="sub-tagline">~ Crafted with Love ~</p>
+            <div class="header-line">
+                <span></span>
+                <span class="star">★</span>
+                <span></span>
+            </div>
+        </header>
+
+        <!-- ========== BEGIN (STARTERS) ========== -->
+        <div class="group-header">
+            <h2 class="group-title">✦ Begin ✦</h2>
+        </div>
+
+        <!-- Soups Section -->
+        <div class="option-d-section-header">
+            <span class="option-d-section-title"><span class="option-d-section-icon">🥣</span>Soups</span>
+        </div>
+
+        <div class="option-d-grid">
+            <!-- Sweet Corn Soup -->
+            <div class="option-d-card">
+                <div class="option-d-card-image">
+                    <img src="images/sweet-corn-soup.png" alt="Sweet Corn Soup">
+                    <span class="option-d-card-category">🥣 Soup</span>
+                </div>
+                <div class="option-d-card-content">
+                    <div class="option-d-card-name">Sweet Corn Soup</div>
+                    <div class="option-d-card-price">₹40</div>
+                </div>
+            </div>
+
+            <!-- Pumpkin Soup -->
+            <div class="option-d-card">
+                <div class="option-d-card-image">
+                    <img src="images/pumpkin-soup.png" alt="Pumpkin Soup">
+                    <span class="option-d-card-category">🥣 Soup</span>
+                </div>
+                <div class="option-d-card-content">
+                    <div class="option-d-card-name">Pumpkin Soup</div>
+                    <div class="option-d-card-price">₹40</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Munchies Section -->
+        <div class="option-d-section-header">
+            <span class="option-d-section-title"><span class="option-d-section-icon">🌮</span>Munchies</span>
+        </div>
+
+        <div class="option-d-grid">
+            <!-- Loaded Nachos -->
+            <div class="option-d-card">
+                <div class="option-d-card-image">
+                    <img src="images/loaded-nachos.png" alt="Loaded Nachos">
+                    <span class="option-d-card-category">🌮 Munchies</span>
+                </div>
+                <div class="option-d-card-content">
+                    <div class="option-d-card-name">Loaded Nachos</div>
+                    <div class="option-d-card-desc">Jalapeño tortilla chips topped with melted cheese, Tandoor Mayo & veggies</div>
+                    <div class="option-d-card-price">₹60</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== INDULGE (MAINS) ========== -->
+        <div class="group-header">
+            <h2 class="group-title">✦ Indulge ✦</h2>
+        </div>
+
+        <!-- Pizzas Section -->
+        <div class="option-d-section-header">
+            <span class="option-d-section-title"><span class="option-d-section-icon">🍕</span>Pizzas</span>
+        </div>
+
+        <div class="option-d-grid">
+            <!-- Peppy Paneer -->
+            <div class="option-d-card">
+                <div class="option-d-card-image">
+                    <img src="images/peppy-paneer.jpeg" alt="Peppy Paneer">
+                    <span class="option-d-card-category">🍕 Pizza</span>
+                </div>
+                <div class="option-d-card-content">
+                    <div class="option-d-card-name">Peppy Paneer Pizza</div>
+                    <div class="option-d-card-desc">Paneer, Capsicum, Onion, Mozzarella Cheese</div>
+                    <div class="option-d-card-price">₹50</div>
+                </div>
+            </div>
+
+            <!-- Sassy Sweet Corn -->
+            <div class="option-d-card">
+                <div class="option-d-card-image">
+                    <img src="images/sassy-sweet-corn.jpeg" alt="Sassy Sweet Corn">
+                    <span class="option-d-card-category">🍕 Pizza</span>
+                </div>
+                <div class="option-d-card-content">
+                    <div class="option-d-card-name">Sassy Sweet Corn Pizza</div>
+                    <div class="option-d-card-desc">American Corn, Mozzarella Cheese</div>
+                    <div class="option-d-card-price">₹50</div>
+                </div>
+            </div>
+
+            <!-- Classic -->
+            <div class="option-d-card">
+                <div class="option-d-card-image">
+                    <img src="images/classic-pizza.jpeg" alt="Classic">
+                    <span class="option-d-card-category">🍕 Pizza</span>
+                </div>
+                <div class="option-d-card-content">
+                    <div class="option-d-card-name">Classic Pizza</div>
+                    <div class="option-d-card-desc">Onion, Capsicum, Mozzarella Cheese</div>
+                    <div class="option-d-card-price">₹50</div>
+                </div>
+            </div>
+
+            <!-- Veggie Feast -->
+            <div class="option-d-card">
+                <div class="option-d-card-image">
+                    <img src="images/veggie-feast.jpeg" alt="Veggie Feast">
+                    <span class="option-d-card-category">🍕 Pizza</span>
+                </div>
+                <div class="option-d-card-content">
+                    <div class="option-d-card-name">Veggie Feast Pizza</div>
+                    <div class="option-d-card-desc">Onion, Capsicum, Corn, Mozzarella Cheese</div>
+                    <div class="option-d-card-price">₹50</div>
+                </div>
+            </div>
+
+            <!-- Veg Loaded -->
+            <div class="option-d-card">
+                <div class="option-d-card-image">
+                    <img src="images/veg-loaded.jpeg" alt="Veg Loaded">
+                    <span class="option-d-card-category">🍕 Pizza</span>
+                </div>
+                <div class="option-d-card-content">
+                    <div class="option-d-card-name">Veg Loaded Pizza</div>
+                    <div class="option-d-card-desc">Paneer, Onion, Capsicum, Corn, Mozzarella Cheese</div>
+                    <div class="option-d-card-price">₹50</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pizza Add-ons -->
+        <div class="add-ons" style="margin: 10px 0; padding: 8px 12px; background: rgba(255,255,255,0.03); border-radius: 8px;">
+            <span class="add-ons-title">Free Add-Ons:</span>
+            <span class="add-ons-list">Peri Peri Topping • Veg Mayonnaise • Veg Tandoori Mayo • Cheese Cream</span>
+        </div>
+
+        <!-- Quality Note -->
+        <div class="quality-note quality-note-full">
+            <span class="quality-note-icon">✓</span>
+            <span class="quality-note-text">We use freshly home-baked pizza base, Milkymist Paneer & Amul Mozzarella Cheese</span>
+        </div>
+
+    </div>
+
+    <!-- ==================== PAGE 4 - OPTION D (Continued) ==================== -->
+    <div class="page">
+        <!-- Style Indicator -->
+        <div class="page-style-indicator">Style D</div>
+
+        <!-- Veg Badge -->
+        <div class="veg-badge">
+            <div class="veg-badge-outer">
+                <div class="veg-badge-inner">
+                    <span class="veg-badge-leaf">🌿</span>
+                    <span class="veg-badge-100">100%</span>
+                    <span class="veg-badge-text">VEG</span>
+                </div>
+                <span class="veg-badge-ribbon">PURE</span>
+            </div>
+        </div>
+
+        <!-- Mini Header -->
+        <header class="header-mini">
+            <h1 class="restaurant-name">The Bowl Project</h1>
+            <p class="tagline">A Luxury Delight in Every Bite</p>
+        </header>
+
+        <!-- Sandwiches Section -->
+        <div class="option-d-section-header">
+            <span class="option-d-section-title"><span class="option-d-section-icon">🥪</span>Sandwiches</span>
+        </div>
+
+        <div class="option-d-grid">
+            <div class="option-d-card">
+                <div class="option-d-card-image">
+                    <img src="images/chocolate-cheese-sandwich.jpeg" alt="Chocolate Cheese Sandwich">
+                    <span class="option-d-card-category">🥪 Sandwich</span>
+                </div>
+                <div class="option-d-card-content">
+                    <div class="option-d-card-name">Chocolate Cheese Sandwich</div>
+                    <div class="option-d-card-price">₹50</div>
+                </div>
+            </div>
+
+            <div class="option-d-card">
+                <div class="option-d-card-image">
+                    <img src="images/palak-corn-sandwich.jpeg" alt="Palak Corn Creamy Sandwich">
+                    <span class="option-d-card-category">🥪 Sandwich</span>
+                </div>
+                <div class="option-d-card-content">
+                    <div class="option-d-card-name">Palak Corn Creamy Sandwich</div>
+                    <div class="option-d-card-price">₹50</div>
+                </div>
+            </div>
+
+            <div class="option-d-card">
+                <div class="option-d-card-image">
+                    <img src="images/green-chilli-cheese-sandwich.jpeg" alt="Green Chilli Cheese Sandwich">
+                    <span class="option-d-card-category">🥪 Sandwich</span>
+                </div>
+                <div class="option-d-card-content">
+                    <div class="option-d-card-name">Green Chilli Cheese Sandwich</div>
+                    <div class="option-d-card-price">₹50</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pasta Section -->
+        <div class="option-d-section-header">
+            <span class="option-d-section-title"><span class="option-d-section-icon">🍝</span>Pasta</span>
+        </div>
+
+        <div class="option-d-grid">
+            <div class="option-d-card">
+                <div class="option-d-card-image">
+                    <img src="images/white-sauce-pasta.jpeg" alt="White Sauce Pasta">
+                    <span class="option-d-card-category">🍝 Pasta</span>
+                </div>
+                <div class="option-d-card-content">
+                    <div class="option-d-card-name">White Sauce Pasta</div>
+                    <div class="option-d-card-price">₹50</div>
+                </div>
+            </div>
+
+            <div class="option-d-card">
+                <div class="option-d-card-image">
+                    <img src="images/red-sauce-pasta.jpeg" alt="Red Sauce Pasta">
+                    <span class="option-d-card-category">🍝 Pasta</span>
+                </div>
+                <div class="option-d-card-content">
+                    <div class="option-d-card-name">Red Sauce Pasta</div>
+                    <div class="option-d-card-price">₹50</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== REFRESH (BEVERAGES) ========== -->
+        <div class="group-header">
+            <h2 class="group-title">✦ Refresh ✦</h2>
+        </div>
+
+        <!-- Milkshakes Section -->
+        <div class="option-d-section-header">
+            <span class="option-d-section-title"><span class="option-d-section-icon">🥤</span>Milkshakes</span>
+        </div>
+
+        <div class="option-d-grid">
+            <div class="option-d-card">
+                <div class="option-d-card-image">
+                    <img src="images/chocolate-milkshake.jpeg" alt="Chocolate Milkshake">
+                    <span class="option-d-card-category">🥤 Milkshake</span>
+                </div>
+                <div class="option-d-card-content">
+                    <div class="option-d-card-name">Chocolate Milkshake</div>
+                    <div class="option-d-card-price">₹50</div>
+                </div>
+            </div>
+
+            <div class="option-d-card">
+                <div class="option-d-card-image">
+                    <img src="images/strawberry-milkshake.jpeg" alt="Strawberry Milkshake">
+                    <span class="option-d-card-category">🥤 Milkshake</span>
+                </div>
+                <div class="option-d-card-content">
+                    <div class="option-d-card-name">Strawberry Milkshake</div>
+                    <div class="option-d-card-price">₹50</div>
+                </div>
+            </div>
+
+            <div class="option-d-card">
+                <div class="option-d-card-image">
+                    <img src="images/alphonso-mango-milkshake.jpeg" alt="Alphonso Mango Milkshake">
+                    <span class="option-d-card-category">🥤 Milkshake</span>
+                </div>
+                <div class="option-d-card-content">
+                    <div class="option-d-card-name">Alphonso Mango Milkshake</div>
+                    <div class="option-d-card-price">₹50</div>
+                </div>
+            </div>
+
+            <div class="option-d-card">
+                <div class="option-d-card-image">
+                    <img src="images/special-rose-milkshake.jpeg" alt="Special Rose Milkshake">
+                    <span class="option-d-card-category">🥤 Milkshake</span>
+                </div>
+                <div class="option-d-card-content">
+                    <div class="option-d-card-name">Special Rose Milkshake</div>
+                    <div class="option-d-card-price">₹50</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== FINISH SWEET (DESSERTS) ========== -->
+        <div class="group-header">
+            <h2 class="group-title">✦ Finish Sweet ✦</h2>
+        </div>
+
+        <div class="option-d-grid">
+            <div class="option-d-card">
+                <div class="option-d-card-image">
+                    <img src="images/london-strawberry.jpeg" alt="London Strawberry">
+                    <span class="option-d-card-category">🍫 Dessert</span>
+                </div>
+                <div class="option-d-card-content">
+                    <div class="option-d-card-name">London Strawberry</div>
+                    <div class="option-d-card-desc">Strawberry dipped in chocolate</div>
+                    <div class="option-d-card-price">₹50</div>
+                </div>
+            </div>
+
+            <div class="option-d-card">
+                <div class="option-d-card-image">
+                    <img src="images/assorted-chocolates.jpeg" alt="Assorted Homemade Chocolates">
+                    <span class="option-d-card-category">🍫 Dessert</span>
+                </div>
+                <div class="option-d-card-content">
+                    <div class="option-d-card-name">Assorted Chocolates</div>
+                    <div class="option-d-card-desc">Homemade selection</div>
+                    <div class="option-d-card-price">₹50</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p class="footer-tagline">~ Made with Love, Served with Passion ~</p>
+            <p class="footer-text">Thank You for Choosing Us</p>
+            <div class="footer-hearts">♥ ♥ ♥</div>
+            <p class="footer-powered">Powered by Smart AI POS • <a href="https://quickcounter.in" target="_blank">quickcounter.in</a></p>
+        </footer>
+    </div>
+
 </body>
 </html>
